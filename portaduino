@@ -1,0 +1,55 @@
+#define echoPin 13
+#define trigPin 12
+#include <Ultrasonic.h> \\ por algum motivo a bliblioteca ultrasonico n funciona aqui no tinkercad
+#include <Servo.h>
+Servo motor_servo;
+Ultrasonic ultrasonic(12,13);
+int posicao_inicial = 149;
+int ledpin = 10;
+int distancia;
+
+void setup(){
+  serial.begin(9600);
+  pinmode(echoPin,INPUT);
+  pinmode(trigPin,OUTPUT);
+  pinmode(ledPin,OUTPUT);
+  motor_servo.attach(9);
+  
+  void loop(){
+    digitalwrite(ledPin,LOW);
+    motor_servo.write(posicao_inicial_servo);
+    int valor=func_distancia_ultrasonic();
+    if(valor<=15){
+      func_controlador();
+      delay(10000);
+    }
+    delay(5000);
+  }
+  
+  void controlador(){
+    acender_led();
+    motor_porta();
+  }
+  
+  void acender_led(){
+    digitalwrite(ledPin,HIGH);
+  }
+  
+  void motor_porta(){
+    int pos_inicial=60;
+    motor_servo.write(pos_inicial);
+  }
+  
+  int distancia(){
+    digitalwrite(trigPin,LOW);
+    delaymicroseconds(10);
+    
+    digitalwrite(trigPin,HIGH);
+    delaymicroseconds(5000);
+     
+    digitalwrite(trigPin,LOW);
+    int distancia=(ultrasonic.ranging(CM));
+    serial.print("distancia em CM");
+    serial.print(distancia);
+    distancia;
+    )
